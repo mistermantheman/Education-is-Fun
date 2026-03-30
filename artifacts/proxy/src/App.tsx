@@ -295,7 +295,7 @@ export default function App() {
               <iframe
                 ref={iframeRef}
                 src={proxyUrl}
-                className="w-full h-full border-none bg-white"
+                className="absolute inset-0 w-full h-full border-none bg-white"
                 sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation"
                 onLoad={() => setIsLoading(false)}
                 onError={() => {
