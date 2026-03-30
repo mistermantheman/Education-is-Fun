@@ -315,7 +315,7 @@ export default function App() {
             {/* Hero section */}
             <div className="flex flex-col items-center justify-center pt-14 pb-8 px-6 text-center">
               <img src={logoSrc} alt="Education is Fun logo" className="w-28 h-28 object-contain mb-3 drop-shadow-lg" />
-              <h1 className="text-2xl font-semibold mb-1 tracking-tight text-purple-400">Education is Fun</h1>
+              <h1 className="text-3xl font-semibold mb-1 tracking-tight" style={{ color: "#9900ff" }}>Education is Fun</h1>
               <p className="text-white text-sm mb-8">{phrase}</p>
 
               {/* Big glowing search bar */}
