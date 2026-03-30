@@ -1,10 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { ArrowLeft, ArrowRight, RotateCw, History as HistoryIcon, Shield, Globe, Gamepad2, Home, LayoutGrid } from "lucide-react";
-import { SiDiscord, SiYoutube, SiGithub } from "react-icons/si";
+import { SiDiscord, SiYoutube, SiGithub, SiNetflix } from "react-icons/si";
 import { format } from "date-fns";
 import logoSrc from "@assets/Untitled_design__1_-removebg-preview_1774910637723.png";
 import game1v1Src from "@assets/unnamed_1774911764999.png";
-import moviesSrc from "@assets/download-removebg-preview_1774912920095.png";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -450,21 +449,17 @@ export default function App() {
                       </div>
                     </button>
 
-                    {/* Movies (Cineby) */}
+                    {/* Netflix */}
                     <button
-                      data-testid="tile-app-movies"
-                      onClick={() => navigateTo("https://www.cineby.sc/")}
+                      data-testid="tile-app-netflix"
+                      onClick={() => navigateTo("https://www.netflix.com")}
                       className="group flex flex-col rounded-xl overflow-hidden bg-[#13131a] border border-white/5 hover:border-purple-500/40 transition-all duration-200 hover:scale-105 hover:shadow-[0_0_20px_rgba(168,85,247,0.25)] focus:outline-none focus:ring-2 focus:ring-purple-500/50"
                     >
-                      <div className="aspect-square overflow-hidden bg-black flex items-center justify-center">
-                        <img
-                          src={moviesSrc}
-                          alt="Movies"
-                          className="w-24 h-24 object-contain transition-transform duration-300 group-hover:scale-110"
-                        />
+                      <div className="aspect-square flex items-center justify-center bg-black">
+                        <SiNetflix className="text-[#E50914] w-14 h-14" />
                       </div>
                       <div className="px-3 py-2 text-left">
-                        <span className="text-white text-xs font-medium">Movies</span>
+                        <span className="text-white text-xs font-medium">Netflix</span>
                       </div>
                     </button>
 
