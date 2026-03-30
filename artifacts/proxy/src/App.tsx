@@ -1,10 +1,22 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { ArrowLeft, ArrowRight, RotateCw, History as HistoryIcon, Shield, Globe } from "lucide-react";
+import logoSrc from "@assets/Untitled_design__1_-removebg-preview_1774910637723.png";
 import { format } from "date-fns";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+
+const PHRASES = [
+  "This website is in beta so you may encounter bugs.",
+  "Join the Discord for new updates!",
+  "Version 0.1 (Just Started!)",
+  "We will avenge all the blocked sites..",
+];
+
+function randomPhrase(): string {
+  return PHRASES[Math.floor(Math.random() * PHRASES.length)];
+}
 
 type HistoryItem = {
   url: string;
@@ -17,6 +29,7 @@ export default function App() {
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [phrase, setPhrase] = useState<string>(() => randomPhrase());
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const currentUrl = historyIndex >= 0 && historyIndex < history.length ? history[historyIndex].url : "";
@@ -35,6 +48,7 @@ export default function App() {
     setInputValue(finalUrl);
     setIsLoading(true);
     setError(null);
+    setPhrase(randomPhrase());
 
     if (push) {
       setHistory(prev => {
@@ -52,6 +66,7 @@ export default function App() {
       setHistoryIndex(newIndex);
       setInputValue(history[newIndex].url);
       setIsLoading(true);
+      setPhrase(randomPhrase());
     }
   };
 
@@ -61,6 +76,7 @@ export default function App() {
       setHistoryIndex(newIndex);
       setInputValue(history[newIndex].url);
       setIsLoading(true);
+      setPhrase(randomPhrase());
     }
   };
 
@@ -196,13 +212,10 @@ export default function App() {
       <main className="flex-1 relative bg-[#09090b] overflow-hidden">
         {!currentUrl ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-500">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(0,229,155,0.15)] ring-1 ring-primary/20">
-              <Shield className="h-8 w-8 text-primary" />
-            </div>
-            <h1 className="text-2xl font-semibold mb-2 tracking-tight text-foreground">Secure Proxy Workspace</h1>
-            <p className="text-muted-foreground max-w-md text-sm leading-relaxed">
-              Browse the web without tracking. Enter a URL or search term above. 
-              Traffic is routed securely through the backend proxy.
+            <img src={logoSrc} alt="Education is Fun logo" className="w-32 h-32 object-contain mb-4 drop-shadow-lg" />
+            <h1 className="text-2xl font-semibold mb-2 tracking-tight text-purple-400">Education is Fun</h1>
+            <p className="text-white max-w-md text-sm leading-relaxed">
+              {phrase}
             </p>
           </div>
         ) : error ? (
