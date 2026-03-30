@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { ArrowLeft, ArrowRight, RotateCw, History as HistoryIcon, Shield, Globe, Gamepad2, Home } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCw, History as HistoryIcon, Shield, Globe, Gamepad2, Home, LayoutGrid } from "lucide-react";
+import { SiDiscord, SiYoutube, SiGithub } from "react-icons/si";
 import { format } from "date-fns";
 import logoSrc from "@assets/Untitled_design__1_-removebg-preview_1774910637723.png";
 import game1v1Src from "@assets/unnamed_1774911764999.png";
+import moviesSrc from "@assets/download-removebg-preview_1774912920095.png";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,7 +26,7 @@ type HistoryItem = {
   timestamp: number;
 };
 
-type HomeTab = "browse" | "games";
+type HomeTab = "browse" | "games" | "apps";
 type PlayingGame = "1v1lol" | null;
 
 export default function App() {
@@ -368,6 +370,18 @@ export default function App() {
                 <Gamepad2 className="h-4 w-4" />
                 Games
               </button>
+              <button
+                data-testid="tab-apps"
+                onClick={() => setHomeTab("apps")}
+                className={`flex items-center gap-2 px-5 py-3 text-sm font-medium transition-all border-b-2 ${
+                  homeTab === "apps"
+                    ? "border-purple-500 text-purple-400"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <LayoutGrid className="h-4 w-4" />
+                Apps
+              </button>
             </div>
 
             {/* Tab content */}
@@ -399,6 +413,75 @@ export default function App() {
                         <span className="text-white text-xs font-medium">1v1.lol</span>
                       </div>
                     </button>
+                  </div>
+                </div>
+              )}
+
+              {homeTab === "apps" && (
+                <div className="max-w-4xl mx-auto">
+                  <h2 className="text-lg font-semibold text-white mb-6">Apps</h2>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+
+                    {/* Discord */}
+                    <button
+                      data-testid="tile-app-discord"
+                      onClick={() => navigateTo("https://discord.com")}
+                      className="group flex flex-col rounded-xl overflow-hidden bg-[#13131a] border border-white/5 hover:border-purple-500/40 transition-all duration-200 hover:scale-105 hover:shadow-[0_0_20px_rgba(168,85,247,0.25)] focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                    >
+                      <div className="aspect-square flex items-center justify-center bg-[#5865F2]">
+                        <SiDiscord className="text-white w-14 h-14" />
+                      </div>
+                      <div className="px-3 py-2 text-left">
+                        <span className="text-white text-xs font-medium">Discord</span>
+                      </div>
+                    </button>
+
+                    {/* YouTube */}
+                    <button
+                      data-testid="tile-app-youtube"
+                      onClick={() => navigateTo("https://youtube.com")}
+                      className="group flex flex-col rounded-xl overflow-hidden bg-[#13131a] border border-white/5 hover:border-purple-500/40 transition-all duration-200 hover:scale-105 hover:shadow-[0_0_20px_rgba(168,85,247,0.25)] focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                    >
+                      <div className="aspect-square flex items-center justify-center bg-[#FF0000]">
+                        <SiYoutube className="text-white w-14 h-14" />
+                      </div>
+                      <div className="px-3 py-2 text-left">
+                        <span className="text-white text-xs font-medium">Youtube</span>
+                      </div>
+                    </button>
+
+                    {/* Movies (Cineby) */}
+                    <button
+                      data-testid="tile-app-movies"
+                      onClick={() => navigateTo("https://www.cineby.sc/")}
+                      className="group flex flex-col rounded-xl overflow-hidden bg-[#13131a] border border-white/5 hover:border-purple-500/40 transition-all duration-200 hover:scale-105 hover:shadow-[0_0_20px_rgba(168,85,247,0.25)] focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                    >
+                      <div className="aspect-square overflow-hidden bg-black flex items-center justify-center">
+                        <img
+                          src={moviesSrc}
+                          alt="Movies"
+                          className="w-24 h-24 object-contain transition-transform duration-300 group-hover:scale-110"
+                        />
+                      </div>
+                      <div className="px-3 py-2 text-left">
+                        <span className="text-white text-xs font-medium">Movies</span>
+                      </div>
+                    </button>
+
+                    {/* GitHub */}
+                    <button
+                      data-testid="tile-app-github"
+                      onClick={() => navigateTo("https://github.com")}
+                      className="group flex flex-col rounded-xl overflow-hidden bg-[#13131a] border border-white/5 hover:border-purple-500/40 transition-all duration-200 hover:scale-105 hover:shadow-[0_0_20px_rgba(168,85,247,0.25)] focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                    >
+                      <div className="aspect-square flex items-center justify-center bg-[#24292e]">
+                        <SiGithub className="text-white w-14 h-14" />
+                      </div>
+                      <div className="px-3 py-2 text-left">
+                        <span className="text-white text-xs font-medium">Github</span>
+                      </div>
+                    </button>
+
                   </div>
                 </div>
               )}
