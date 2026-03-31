@@ -9,15 +9,47 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
+const DYK_PHRASE = "Did you know that every time you open this site, a different phrase appears replacing this one?";
+const DYK_FLAG = "eif_show_told_you";
+
 const PHRASES = [
   "This website is in beta so you may encounter bugs.",
   "Join the Discord for new updates!",
   "Version 0.1 (Just Started!)",
   "We will avenge all the blocked sites..",
+  "Unblockable.",
+  "--. --- --- -.. / -... --- -..",
+  "I HATE Lightspeed filtration system.",
+  "Made by ***** ****, someone who knows the pain students go through when their favorite sites get blocked",
+  "Adding New Stuff Soon!",
+  "n#####-random dude for some reason..",
+  DYK_PHRASE,
+  "told you.",
+  "alright is this enough phrases?",
 ];
 
-function randomPhrase(): string {
+function pickRandom(): string {
   return PHRASES[Math.floor(Math.random() * PHRASES.length)];
+}
+
+function getInitialPhrase(): string {
+  try {
+    if (localStorage.getItem(DYK_FLAG) === "true") {
+      localStorage.removeItem(DYK_FLAG);
+      return "told you.";
+    }
+  } catch {}
+  return pickRandom();
+}
+
+function randomPhrase(): string {
+  const p = pickRandom();
+  try {
+    if (p === DYK_PHRASE) {
+      localStorage.setItem(DYK_FLAG, "true");
+    }
+  } catch {}
+  return p;
 }
 
 type HistoryItem = {
@@ -34,7 +66,7 @@ export default function App() {
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [phrase, setPhrase] = useState<string>(() => randomPhrase());
+  const [phrase, setPhrase] = useState<string>(() => getInitialPhrase());
   const [homeTab, setHomeTab] = useState<HomeTab>("browse");
   const [playingGame, setPlayingGame] = useState<PlayingGame>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
